@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty Characters</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #282c34;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        #search {
+            padding: 10px;
+            margin-bottom: 20px;
+            width: 300px;
+            font-size: 1em;
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #3a3f47;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin: 10px;
+            font-size: 1.1em;
+        }
+
+        .card p {
+            margin: 10px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>Rick and Morty Characters</h1>
+        <input type="text" id="search" placeholder="Search characters...">
+        <div id="container"></div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const search = document.getElementById('search');
+        const BASE_URL = 'https://rickandmortyapi.com/api/character';
+        let charactersArray = [];
+
+        const display = (characters) => {
+            container.textContent = '';
+
+            characters.forEach(character => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+
+                const img = document.createElement('img');
+                img.src = character.image;
+
+                const name = document.createElement('h3');
+                name.textContent = character.name;
+
+                card.appendChild(img);
+                card.appendChild(name);
+                container.appendChild(card);
+            });
+        };
+
+        const fetchData = async () => {
+            const response = await fetch(BASE_URL);
+            const data = await response.json();
+            charactersArray = data.results;
+            display(charactersArray);
+        };
+
+        search.addEventListener('input', () => {
+            const filtered = charactersArray.filter(char => 
+                char.name.toLowerCase().includes(search.value.toLowerCase())
+            );
+            display(filtered);
+        });
+
+        fetchData();
+    </script>
+</body>
+</html>
